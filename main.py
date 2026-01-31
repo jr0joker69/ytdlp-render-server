@@ -42,10 +42,11 @@ def download_video(req: DownloadRequest):
         "file": filename
     }
 
+# Render-compatible entrypoint
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(
-        "main:app",
+        "main:app",          # this must match 'app' variable name
         host="0.0.0.0",
         port=int(os.environ.get("PORT", 8000))
     )
